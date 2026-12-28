@@ -34,3 +34,12 @@ reports successful kernel checks, but this log does not count them as
 a local rerun. Next check the actual axiom footprint and audit the
 independent three-interval deduction.
 
+## CP04 • second deduction
+
+Added a sharp asymptotic half bound for the logarithmic gcd relative
+to the later interval under the stated height and balance conditions.
+Applied its 3/4 version to the exact three-block cancellation, replacing
+the high-weight singleton-prime input of the published repository by
+a two-case argument. The low-weight input is Banthia's Lemma 9.1.
+Next encode this alternative path in Lean against the pinned source.
+

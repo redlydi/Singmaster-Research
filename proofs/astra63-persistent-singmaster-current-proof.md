@@ -132,3 +132,91 @@ The offset grouping is related to Banthia's Runs/FinalDirection.lean
 and Singmaster Lean's uniform/Singmaster/Separation.lean. These
 sources are credited for the underlying techniques.
 
+
+## 4. A direction-free consequence for ordered intervals
+
+This also gives a way to use the arithmetic in section 2 after
+cancelling overlapping numerators. Write $P(x,k)=\prod_{i=1}^k(x+i)$,
+$W(x,k)=k\log(x+k)$, $H=\max(k,l)$ and $S=H\log H$.
+
+**Lemma.** Fix $U>0$ and $\eta>0$. There is $N=N(U,\eta)\ge 2$
+such that for $k,l\ge N$, $0\le x,\ x+k\le y$, $W(x,k)\le U W(y,l)$
+and $NS\le W(y,l)$, one has
+\[
+  \log\gcd(P(x,k),P(y,l))\le(1/2+\eta) W(y,l).
+\]
+The term on the right uses the *later* interval. The fraction $1/2$
+is sharp in general for $U=1$: take $x=2^{k^2}, y=2x,l=2k$.
+Every $2(x+i)$ occurs in the later interval, so the earlier product
+divides the later and the log ratio tends to $1/2$.
+
+**Proof.** Otherwise take violations with $N\to\infty$.
+Put $M=W(y,l)$, $G=\gcd(P(x,k),P(y,l))$. Then
+$M/2<\log G\le W(x,k)\le UM$ and $S=o(M)$.
+The elementary inequalities (for $1\le h\le H$, $H\ge2$)
+\[
+ W(z,h)-2S\le h\log(\max(1,z))\le\log P(z,h)\le W(z,h)
+\]
+follow from $z+h\le 2H\max(1,z)$. Thus both starts are positive
+eventually, and both length-times-log-start quantities are comparable
+to $M$. Let $g=\gcd(\binom{x+k}k,\binom{y+l}l)$. Then $G\mid k!l!g$
+by taking the minimum of the two prime valuations, so $\log g\ge
+\log G-2S$. For fixed coprime $A,B>0$, set $D=Ax-By$. Apply
+section 2's grouping to the full prime powers of $g$, which localize
+in both intervals since they divide both binomial coefficients.
+The zero differences use at most $(l+1)/2$ later slots. Consequently
+\[
+ (\tfrac12+\eta)M-2S < \log g
+ \le \frac{l+1}{2l}M+((A+B)H+1)\log(|D|+(A+B)H).
+\]
+For large indices the last term exceeds $\eta M/2$. Since
+$\log((A+B)H)=o(M/H)$, this forces $\log|D|\gg_{A,B,\eta} M/H$;
+scaling yields the same for any fixed positive integral $A,B$.
+Theorem 1.2 now gives $\log G=o(M)$, impossible.
+
+This argument uses the moving common-divisor estimate only. In
+particular, no claim about the radical of an individual product is
+needed. The counting of exceptional positions and the product over
+nonzero offsets are as in Banthia's Runs/FinalDirection.lean.
+
+
+## 5. The three-block argument without the high-weight radical estimate
+
+Use the lemma with $U=8,\eta=1/4$. Suppose $s,d\ge N$, $H=s+d$,
+$a+s\le b,\ b+H\le c$ and
+\[
+ P(b,H)=P(a,s)P(c,d).
+\]
+Write $W=W(b,H)$, $V=W(c,d)$, $S=H\log H$.
+We claim $W< B S$ with $B=8N+128$. If $W\ge BS$ and $8V\ge W$,
+the lemma for the middle and last blocks applies, giving
+$\log P(c,d)\le 3V/4$ since the latter product divides the former.
+But $\log P(c,d)\ge V-2S>3V/4$. If $8V<W$, use the first and
+middle blocks instead. Here $W(a,s)\le W$ by order, so
+$\log P(a,s)\le3W/4$ while $\log P(a,s)\ge W-2S-V>3W/4$.
+This proves $b+H<H^B$.
+
+Now use [Banthia, Equal products, Lemma 9.1](https://github.com/anotb/equal-products/blob/v1.0.0/paper/equal-products.pdf),
+in the weaker form [Power.polynomial_weight](https://github.com/anotb/pascal-multiplicity/blob/39b1fd97d862cc82f58e7c2568b42fbdd6efb40c/Runs/PowerLow.lean).
+For three disjoint positive intervals with longest length $H$ large
+enough in terms of $B+1$, if all endpoints are at most $H^{B+1}$
+then some prime occurs exactly once in the combined product.
+Here the product is $P(b,H)^2$, hence $c+d>H^{B+1}$.
+Take $J\ge N$ at least this last length threshold.
+
+For clarity, the following cancellation and count are due to
+[R. Banthia, Repeated entries, §§2–4](https://github.com/anotb/pascal-multiplicity/blob/39b1fd97d862cc82f58e7c2568b42fbdd6efb40c/paper/pascal.pdf).
+Take folded positions $(n,K),(m,k)$ at one level, with $m-n,K-k,k\ge J$.
+Put $s=K-k,\ d=\min(k,m-n),\ a=k,\ b=n-K,\ c=m-d$.
+Then $b+H=\min(n,m-k)$ and $c=\max(n,m-k)$, so the blocks are disjoint.
+The factorial equality $n!(m-k)!=(K!/k!)(n-K)!m!$ is exactly the
+displayed three-block identity after cancelling $b!c!$.
+Thus $b+H<H^B$ and $m>H^{B+1}>H(b+H)$. If $m-n\le k$ then
+$b+H=m-k\ge m/2$, a contradiction. Hence $H=K$, so $n<K^B$
+and $m>k^B$. Among positions with width at least $J$ on either one
+side of the cut (strictly below, or on and above), $J+1$ positions
+would give a pair with both gaps at least $J$ by strict reverse order.
+Thus there are at most $2J+(J-1)$ folded positions and $6J-2$
+ordered ones. This route replaces MRSTT Theorem 1.3 by a different
+analytic input, sharing the moving-gcd estimate with sections 2–3.
+

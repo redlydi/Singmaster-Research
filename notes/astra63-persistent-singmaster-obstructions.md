@@ -33,3 +33,11 @@ constant per fixed slope. Fixed small widths are counted, so no
 fixed-width Diophantine finiteness theorem is needed. The symmetry
 factor of two is an upper bound even at the center.
 
+## CP04 • sharpness and balance
+
+The assertion log gcd = o(weight) without any direction assumptions
+is false even at very large heights. Doubling a whole block gives
+the 1/2 example of section 4. In section 5 the split at V = W/8
+ensures the correct ordered pair is used and its earlier weight is
+at most eight times its later weight. No lower bound on s/d occurs.
+
