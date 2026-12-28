@@ -13,3 +13,14 @@ CP09 only covers each fixed positive ratio k/omega(t) from below.
 In contrast, a uniform cap for the exact feasibility test of section 1
 at arbitrary widths and arbitrary occupancy would suffice, by equivalence.
 
+## CP02 • literature correction
+
+The research-open labels in Formal Conjectures and the Erdős 849 metadata
+are not current proof audits. The square-root estimate already appears in
+https://github.com/razeghi71/SingmasterBounds (Singmaster/Main.lean).
+A separate proposed reduction at AEjonanonymous/Singmasters-Conjecture
+defines a proposition bounding both coordinates on a relaxed domain.
+That proposition fails for (n,2) and t=n(n-1)/2 as n grows. It is not
+used. The two December proof sources in the current proof concern
+cardinality itself and require separate checks.
+

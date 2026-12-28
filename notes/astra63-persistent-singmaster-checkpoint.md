@@ -10,3 +10,14 @@ No inference about the tail. The current proof gives a canonical residual
 and an all-height feasibility test. Next check which grid restrictions
 can be imposed without a height hypothesis, and check literature access.
 
+## CP02 • source correction and arithmetic bridge
+
+Found the 16 and 26 December proof projects linked in section 2.
+Inspected their statements and the moving gcd input (Runs/FinalPair.lean,
+Runs/TransportEstimate.lean). Verified both projects' source hash lists
+locally. A local kernel build is a separate check, still pending.
+The direct grouped-offset estimate in section 2 addresses the direction
+hypothesis for all fixed coefficients, without a lower bound on prime size.
+Next verify the moving gcd theorem's dependencies, the global count and
+the quantifier order. DOT-1 still at CP11 at last check.
+

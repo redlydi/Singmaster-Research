@@ -44,3 +44,48 @@ but present in the factorial.
 The needed conclusion is an absolute bound on the number of widths
 that can pass simultaneously. The test itself gives no such bound.
 
+
+## 2. A route via the moving common-divisor theorem
+
+Literature update, 28 December 2026. There are already two public
+formal proof projects, [Singmaster Lean](https://github.com/famininoo/singmaster-lean/tree/d645e6b0d695ce6121d4e5594a84c00d60c6ecdd)
+and [R. Banthia](https://github.com/anotb/pascal-multiplicity/tree/39b1fd97d862cc82f58e7c2568b42fbdd6efb40c).
+The following direct reduction uses the common-divisor theorem of
+[Banthia, Equal products, Thm. 1.2](https://github.com/anotb/equal-products/blob/v1.0.0/paper/equal-products.pdf)
+and the published MRSTT interior theorem. It avoids assuming an abc
+inequality. We are auditing the input separately. No novelty claim.
+
+Suppose two folded positions $(n,K),(m,k)$ have $k<K$, so $m>n$.
+Set $x=n-K,\ y=m-k,\ L=\log t$. Consider a sequence with $k\to\infty$
+and $K\log(2K)=o(L)$. Then $K\log x\sim k\log y\sim L$ since
+$x\ge n/2,\ y\ge m/2$ and $t^{1/K}\le n\le Kt^{1/K}$ and likewise
+for $m$. In particular $n$ dominates every fixed power of $K$.
+We have $m>n+K$ eventually, since otherwise
+\[
+ 1\le\binom{n+K}{K-1}/\binom nK
+ \le {K\over n-K+1}\left({n+K\over n-K+1}\right)^{K-1}=o(1).
+\]
+
+Fix positive coprime integers $A,B$ and write $D=Ax-By$.
+Assign each whole prime power in $t$ to a pair of divisible terms
+$x+i,y+j$ with $1\le i\le K$, $1\le j\le k$ by section 1.
+For the pairs with $D+Ai-Bj\ne0$, group by the *integer value*
+$Ai-Bj$. All assigned powers in each such group have product dividing
+$D+Ai-Bj$. There are at most $(A+B)K+1$ groups. For the zero pairs,
+$A(x+i)=B(y+j)$ requires $A>B$ by disjointness and thus $A\ge2$.
+All their $j$ lie in a single residue class modulo $A$, and each
+determines a unique $i$. They use at most $K/2+1$ distinct $i$, and
+all powers assigned at any one $i$ have product at most $n$. Therefore
+\[
+ L\le (K/2+1)\log n+((A+B)K+1)\log(|D|+(A+B)K).
+\]
+Since $K\log n\sim L$, this gives $\log|D|\gg_{A,B}L/K$
+eventually, including when some affine differences vanish. It holds
+for non-coprime coefficients by scaling. Same signs and axes are immediate.
+
+Thus the hypotheses of Theorem 1.2 with scale $L$ hold for every
+subsequence, even when the widths are far apart. But the gcd of the
+two products is precisely $k!t$ and hence cannot have logarithm $o(L)$.
+This would rule out the sequence. The proof uses all atoms, with no
+full-grid hypothesis.
+
