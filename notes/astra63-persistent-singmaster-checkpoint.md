@@ -43,3 +43,28 @@ the high-weight singleton-prime input of the published repository by
 a two-case argument. The low-weight input is Banthia's Lemma 9.1.
 Next encode this alternative path in Lean against the pinned source.
 
+## CP05 • independent formal target drafted
+
+[The Lean file](../proofs/AstraSingmaster.lean) encodes the 3/4 case
+of section 4 and the argument of section 5. It imports the arithmetic
+and polynomial endpoint estimates and elementary cancellation and
+counting. It does not import Solution or PascalJump. See
+[AstraSingmaster.NOTICE](../proofs/AstraSingmaster.NOTICE) for the
+upstream attribution. The file is awaiting its first full elaboration,
+not yet a locally checked certificate.
+
+To check against the intended source, set PROOF to the absolute path
+of proofs/AstraSingmaster.lean, then in a clean checkout of
+https://github.com/anotb/pascal-multiplicity at
+39b1fd97d862cc82f58e7c2568b42fbdd6efb40c run with its pinned Lean:
+
+```sh
+sha256sum --quiet -c verification/inputs.sha256
+lake build Runs.TransportEstimate Runs.PowerLow Runs.PascalIdentity Runs.PascalCount
+lake env lean "$PROOF"
+```
+
+The last command must succeed and the three printed axiom reports
+must contain only propext, Classical.choice and Quot.sound. Neither
+finite searches nor a numerical evaluation of the threshold is used.
+

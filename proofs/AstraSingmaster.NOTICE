@@ -1,0 +1,46 @@
+Repeated entries in Pascal's triangle
+Copyright 2026 Rahil Banthia
+Licensed under the Apache License, Version 2.0. See LICENSE.
+
+Formal Conjectures
+Copyright 2025 The Formal Conjectures Authors.
+https://github.com/google-deepmind/formal-conjectures/tree/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures
+
+Challenge.lean and Solution.lean adapt the definition and statement
+in Wikipedia/Singmaster.lean and the question in ErdosProblems/849.lean.
+The second theorem proves the negation of the proposed assertion.
+The imports and comments have been adapted. Solution.lean supplies
+the proofs. Runs/PowerIntervals.lean uses the perfect-power definition
+and interval convention from ErdosProblems/930.lean. See
+provenance/statements.txt for the original sources and their hashes.
+
+OpenAI math
+https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean
+
+The modules in upstream/OAI come from OpenAI's Lean library under
+Apache-2.0. This distribution adapts selected files to Lean 4.35's
+module system and the pinned Mathlib release. See provenance/oai-port.patch
+and provenance/oai-files.tsv for the changes and SHA-256 digests.
+The proofs in Runs/ also adapt arguments from that library, including
+reciprocal phase estimates in OAI.NumberTheory.EgyptianFractions,
+the ABC construction and the transport estimates in EffectiveVojta.
+
+Prime Number Theorem and More
+Alex Kontorovich, Terence Tao and contributors
+https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/471f10c8164d59ed782680c5cd5d884e632e43c9
+
+The Lean files under external/PrimeNumberTheoremAnd are selected
+from this Apache-2.0 project and adapted to the local build. They
+supply the quantitative prime number theorem used in the proof.
+Auxiliary.lean is copyright (c) 2024 Michael Stoll. All rights reserved.
+See provenance/pnt-port.patch and provenance/pnt-files.tsv for the
+changes and SHA-256 digests.
+
+Mathlib
+https://github.com/leanprover-community/mathlib4/tree/065356127b1dc0016f66b7283ce0ce2c4055aa55
+
+Runs/TransportPaddedPath.lean also draws on Mathlib.NumberTheory.Padics.RingHoms,
+copyright (c) 2020 Johan Commelin, Robert Y. Lewis. All rights reserved.
+
+LICENSE contains the Apache License, Version 2.0 used by these
+projects. File-specific notices accompany the relevant sources.

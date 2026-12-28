@@ -41,3 +41,10 @@ the 1/2 example of section 4. In section 5 the split at V = W/8
 ensures the correct ordered pair is used and its earlier weight is
 at most eight times its later weight. No lower bound on s/d occurs.
 
+## CP05 • formal statement safeguards
+
+The final Lean statement includes both Set.Finite and an ncard bound
+on exactly the set in the question. A cardinality statement alone
+could be vacuous under Lean's infinite-set convention. A completed
+upstream audit is not by itself a check of this separate proof.
+
