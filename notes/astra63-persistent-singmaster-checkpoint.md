@@ -68,3 +68,19 @@ The last command must succeed and the three printed axiom reports
 must contain only propext, Classical.choice and Quot.sound. Neither
 finite searches nor a numerical evaluation of the threshold is used.
 
+## CP06 • kernel replay procedure
+
+Run `bash proofs/check-astra.sh /absolute/path/to/pascal-multiplicity`
+from this repository with Lean 4.35.0-rc2 on PATH. The script checks the
+source manifest, builds the four imported modules, elaborates a fresh
+copy of our file and exports only the transitive declaration closure
+of Astra.singmaster. It then uses `lake check --paranoid` on that
+export. It retains the output in a fresh directory under the upstream
+.lake directory. In a container missing /run/user, its wrapper adds a
+tmpfs over /run inside bubblewrap, preserving every isolation option.
+
+Preflight of the elaboration, export and replay procedure using a
+separate test of Nat.choose_self succeeded with all six kernels. This
+preflight says nothing about the truth of the main result. The source
+build for the latter is ongoing.
+
