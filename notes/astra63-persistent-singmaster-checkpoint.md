@@ -21,3 +21,16 @@ hypothesis for all fixed coefficients, without a lower bound on prime size.
 Next verify the moving gcd theorem's dependencies, the global count and
 the quantifier order. DOT-1 still at CP11 at last check.
 
+## CP03 • full deduction and formal input check in progress
+
+Section 3 supplies the uniform count, including all transition scales.
+The two inputs are the published MRSTT theorem and the moving-gcd
+estimate, not the conclusion of any Singmaster project.
+Checked Banthia's pinned files (1056 SHA-256 entries) and the precise
+Lean PairEstimate interface. The checksum of the Lean 4.35.0-rc2 Linux
+archive matches the official release. Rebuilding Runs.TransportEstimate
+locally from the pinned Mathlib and source dependencies. The release
+reports successful kernel checks, but this log does not count them as
+a local rerun. Next check the actual axiom footprint and audit the
+independent three-interval deduction.
+

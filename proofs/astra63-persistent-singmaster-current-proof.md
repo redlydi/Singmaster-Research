@@ -89,3 +89,46 @@ two products is precisely $k!t$ and hence cannot have logarithm $o(L)$.
 This would rule out the sequence. The proof uses all atoms, with no
 full-grid hypothesis.
 
+
+## 3. Uniform count from the exterior exclusion
+
+Use MRSTT, Theorem 1.3, Q. J. Math. 73 (2022), 1137–1177,
+[doi:10.1093/qmath/haac006](https://doi.org/10.1093/qmath/haac006)
+with $\varepsilon=1/30$. Its interior is
+$\exp((\log n)^{7/10})\le K\le n/2$. Fix its threshold $T\ge 2$.
+There are at most two such folded positions for each $t\ge T$.
+
+There is an absolute $J\ge2$ for which at most one exterior position
+of width at least $J$ occurs at any one level. Indeed otherwise take
+two exterior positions of widths $K>k\ge j$ at some $t_j$ for each
+integer $j\ge2$. For the wider one $(n,K)$, use
+$\binom nK=\prod_{i=0}^{K-1}(n-i)/(K-i)\ge(n/K)^K$.
+Writing $L=\log t_j$, eventually
+\[
+ 0\le \frac{K\log(2K)}{L}\le
+ \frac{\log(2K)}{(\log K)^{10/7}-\log K}\longrightarrow0.
+\]
+This is exactly the sequence excluded by section 2. In particular
+$J$ is chosen before $t$ and need not be computed.
+
+For $t\ge T$ there are $\le J-1$ smaller widths, at most one large
+exterior position, and at most two interior positions. For $1<t<T$
+every folded row has $n\le t$ by monotonicity from column one. Hence
+$C=2\max(T,J+2)$ works by reflection, including the central axis.
+
+### Exact interface to the external common-divisor theorem
+
+In [FinalPair.lean](https://github.com/anotb/pascal-multiplicity/blob/39b1fd97d862cc82f58e7c2568b42fbdd6efb40c/Runs/FinalPair.lean)
+the assertion is for sequences of positive starts, lengths tending to
+infinity and real scale $M$. The two length-times-log-start quantities
+are between $M/U$ and $UM$ eventually for one $U\ge1$. The maximum
+length times its logarithm is $o(M)$. For every fixed $A,B>0$ integral,
+$\max(K,k)\log(\max(1,|Ax-By|))\ge c_{A,B}M$ eventually. Its conclusion
+bounds the log gcd by $\epsilon M$ eventually for each $\epsilon>0$.
+Here $U=2$, $M=L$, and $\epsilon=1/2$ suffice. No single starting
+index for all $A,B$ is requested. The theorem is
+[Consecutive.Final.pair_estimate](https://github.com/anotb/pascal-multiplicity/blob/39b1fd97d862cc82f58e7c2568b42fbdd6efb40c/Runs/TransportEstimate.lean).
+The offset grouping is related to Banthia's Runs/FinalDirection.lean
+and Singmaster Lean's uniform/Singmaster/Separation.lean. These
+sources are credited for the underlying techniques.
+

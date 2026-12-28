@@ -24,3 +24,12 @@ That proposition fails for (n,2) and t=n(n-1)/2 as n grows. It is not
 used. The two December proof sources in the current proof concern
 cardinality itself and require separate checks.
 
+## CP03 • quantifier audit
+
+The denominator in the exterior estimate is used only along K tending
+to infinity. A uniform direction constant over all slopes would not
+follow from our argument. The external theorem only asks for one
+constant per fixed slope. Fixed small widths are counted, so no
+fixed-width Diophantine finiteness theorem is needed. The symmetry
+factor of two is an upper bound even at the center.
+
